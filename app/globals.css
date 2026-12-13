@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap');
+@import "tailwindcss";
+
+html {
+	scroll-behavior: smooth;
+}
+
+@theme {
+	--color-bg: #0B0E14;
+	--color-bg-elev: #0F131C;
+	--color-panel: #141924;
+	--color-panel-2: #181E2B;
+	--color-border: #242B3A;
+	--color-text: #E7E9EE;
+	--color-text-muted: #8A93A3;
+	--color-text-dim: #5C6577;
+	--color-accent: #5EEAD4;
+	--color-accent-dim: #2E9E8F;
+	--color-accent-2: #F2A65A;
+	--color-accent-glow: rgba(94, 234, 212, 0.12);
+	--font-mono: 'IBM Plex Mono', monospace;
+	--font-display: 'Space Grotesk', sans-serif;
+	--font-body: 'Inter', sans-serif;
+	--animate-cursor: cursor-blink 0.5s linear infinite;
+	--animate-ring-fill: ring-fill 0.7s ease forwards;
+}
+
+h1,
+h2,
+h3 {
+	@apply font-display font-bold tracking-wide;
+}
+
+h4,
+h5,
+h6 {
+	@apply font-mono;
+}
+
+@utility background-design {
+	@apply bg-bg;
+
+	background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+	background-size: 28px 28px;
+	background-attachment: fixed;
+}
+
+@utility body-layout {
+	@apply min-h-full flex flex-col text-text font-body leading-relaxed background-design;
+}
+
+@utility button {
+	@apply px-4 py-2 rounded-md transition-colors ease-in-out duration-300 uppercase text-sm font-bold tracking-wide border-2 border-accent cursor-pointer font-display flex items-center gap-2 leading-6;
+}
+
+@utility button-primary {
+	@apply button bg-accent text-bg hover:bg-accent-dim hover:border-accent-dim;
+}
+
+@utility button-secondary {
+	@apply button bg-bg text-accent hover:bg-accent-dim hover:border-accent-dim hover:text-bg;
+}
+
+@utility nav-link {
+	@apply transition-colors ease-in-out duration-300 uppercase text-sm font-light tracking-wide underline underline-offset-8 decoration-transparent decoration-2 leading-7 cursor-pointer font-mono text-text-muted hover:text-text hover:font-bold hover:decoration-accent;
+}
+
+@utility nav-icon {
+	@apply p-1.5 rounded-md transition-colors ease-in-out duration-300 h-9 w-9 text-text-muted cursor-pointer hover:border-accent hover:text-text border border-border;
+}
+
+@utility nav-icon-txt {
+	@apply p-1.5 rounded-md transition-colors ease-in-out duration-300 h-9 text-text-muted cursor-pointer hover:text-text font-medium flex items-center gap-2 border border-border hover:border-accent text-sm  tracking-wide leading-7;
+}
+
+@utility skills-grid {
+	@apply grid gap-2;
+	grid-template-columns: 180px 1fr 100px;
+}
+
+@utility large-icon {
+	@apply h-6 w-6;
+}
+
+@utility small-icon {
+	@apply h-3 w-3;
+}
+
+.certificate-slide {
+	transform: translate(-50%, -50%) scale(0.75);
+	opacity: 0;
+	pointer-events: none;
+	transition: transform 700ms ease-in-out, opacity 700ms ease-in-out;
+}
+
+.certificate-slide[data-position="center"] {
+	transform: translate(-50%, -50%) scale(1);
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.certificate-slide[data-position="left"] {
+	transform: translate(calc(-50% - 49%), -50%) scale(0.75);
+	opacity: 0.65;
+	pointer-events: auto;
+}
+
+.certificate-slide[data-position="right"] {
+	transform: translate(calc(-50% + 49%), -50%) scale(0.75);
+	opacity: 0.65;
+	pointer-events: auto;
+}
+
+.certificate-slide[data-position="hidden-left"] {
+	transform: translate(calc(-50% - 220%), -50%) scale(0.75);
+}
+
+.certificate-slide[data-position="hidden-right"] {
+	transform: translate(calc(-50% + 220%), -50%) scale(0.75);
+}
+
+@media (min-width: 640px) {
+	.certificate-slide[data-position="left"] {
+		transform: translate(calc(-50% - 64%), -50%) scale(0.75);
+	}
+
+	.certificate-slide[data-position="right"] {
+		transform: translate(calc(-50% + 64%), -50%) scale(0.75);
+	}
+
+	.certificate-slide[data-position="hidden-left"] {
+		transform: translate(calc(-50% - 200%), -50%) scale(0.75);
+	}
+
+	.certificate-slide[data-position="hidden-right"] {
+		transform: translate(calc(-50% + 200%), -50%) scale(0.75);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.certificate-slide {
+		transition-duration: 0.01ms;
+	}
+}
+
+@keyframes cursor-blink {
+
+	0%,
+	100% {
+		border-color: var(--color-accent);
+	}
+
+	50% {
+		border-color: transparent;
+	}
+}
+
+@keyframes ring-fill {
+	from {
+		stroke-dashoffset: var(--circ);
+	}
+
+	to {
+		stroke-dashoffset: var(--offset);
+	}
+}
